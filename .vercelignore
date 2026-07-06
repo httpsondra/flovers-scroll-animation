@@ -1,0 +1,5 @@
+# Heavy build-time inputs and reference material — not needed at runtime.
+# The deployed hero uses the pre-generated WebP frames in public/hero/.
+*.mp4
+*.mov
+docs

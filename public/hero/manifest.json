@@ -1,0 +1,19 @@
+{
+  "bg": "#713e28",
+  "src": {
+    "width": 1080,
+    "height": 1920
+  },
+  "desktop": {
+    "count": 84,
+    "width": 720,
+    "height": 1280,
+    "pattern": "/hero/desktop/{i}.webp"
+  },
+  "mobile": {
+    "count": 60,
+    "width": 450,
+    "height": 800,
+    "pattern": "/hero/mobile/{i}.webp"
+  }
+}
