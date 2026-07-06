@@ -20,8 +20,8 @@ export default function Contact() {
           <p className="mt-5 text-[16px] leading-relaxed text-ink-70">{contact.body}</p>
         </div>
 
-        <div className="mt-14 grid grid-cols-1 gap-10 lg:grid-cols-2">
-          <div>
+        <div className="mt-12 grid grid-cols-1 gap-x-8 gap-y-8 lg:grid-cols-2 lg:items-stretch">
+          <div className="flex flex-col gap-5">
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
               {contact.cards.map((c) => {
                 const external = c.href.startsWith("http");
@@ -40,7 +40,7 @@ export default function Contact() {
             </div>
 
             <form
-              className="mt-6 space-y-4"
+              className="flex flex-1 flex-col gap-4"
               onSubmit={(e) => {
                 e.preventDefault();
                 setSent(true);
@@ -55,7 +55,7 @@ export default function Contact() {
                 required
                 rows={4}
                 placeholder={contact.form.message}
-                className={`resize-none ${inputClass}`}
+                className={`min-h-[132px] flex-1 resize-none ${inputClass}`}
               />
               <button
                 type="submit"
@@ -85,27 +85,27 @@ export default function Contact() {
           </div>
 
           <div className="flex flex-col gap-5">
-            <div className="overflow-hidden rounded-[6px] border border-ink-15">
+            <div className="flex-1 overflow-hidden rounded-[6px] border border-ink-15">
               <iframe
                 src="https://www.google.com/maps?cid=14531505238062618007&output=embed"
                 title="Mapa: Květinářství fLOVErs, Žižkov"
-                className="h-[300px] w-full lg:h-[360px]"
+                className="h-full min-h-[300px] w-full lg:min-h-[340px]"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
               />
             </div>
             <div className="rounded-[6px] border border-ink-15 bg-gradient-to-br from-paper to-paper-2 p-6 transition-all duration-300 hover:shadow-[0_12px_30px_rgba(36,24,18,0.1)]">
-              <div className="mb-4 flex items-center justify-between pb-4 border-b-2 border-sage/20">
+              <div className="mb-3.5 flex items-center justify-between pb-3.5 border-b-2 border-sage/20">
                 <h3 className="font-display text-[20px] text-ink">{contact.hoursTitle}</h3>
                 <span className="rounded-full bg-sage/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-sage">
                   {contact.hoursBadge}
                 </span>
               </div>
-              <div className="space-y-3">
-                {contact.hours.map((h, i) => (
+              <div className="space-y-1.5">
+                {contact.hours.map((h) => (
                   <div
                     key={h.day}
-                    className="flex items-center justify-between gap-4 py-1.5"
+                    className="flex items-center justify-between gap-4"
                   >
                     <span className="text-[14px] font-medium text-ink-70">{h.day}</span>
                     <span className="whitespace-nowrap rounded-[4px] bg-sage/10 px-3 py-1 text-[14px] font-semibold text-sage">
